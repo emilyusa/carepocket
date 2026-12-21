@@ -2,7 +2,7 @@
 
 An AI patient-navigator / community-health-worker copilot: a trilingual (English / 中文 / Español), citation-grounded assistant for safety-net clinic **access workflows** — appointments, pharmacy refills, insurance-enrollment paperwork, transportation, and language help — built for patients who are too often shut out of the healthcare system, and for the front-line staff who serve them.
 
-> Status: early build (started December 2026). Architecture, safety policy, retrieval prototype, eval runner (seed set 16/16, 2026-12-21), and demo are in place; the LLM answering layer and staff review UI are next. See [docs/week1-plan.md](docs/week1-plan.md).
+> Status: working prototype (started December 2026). Architecture, safety policy, retrieval prototype, eval runner (seed set 20/20 incl. Spanish, 2026-12-21), LLM answering layer with citation enforcement, and demo are in place; staff review UI and demo deployment are next. See [docs/week1-plan.md](docs/week1-plan.md).
 
 ## Why this exists
 
@@ -41,7 +41,7 @@ care). See [docs/newcomer-guide.md](docs/newcomer-guide.md).
 
 See [docs/architecture.md](docs/architecture.md). Summary: FastAPI service; hybrid retrieval (BM25 + vector) over clinic documents in Postgres/pgvector; structured LLM outputs with citation enforcement; safety classifier in front of retrieval; feedback + review-queue tables; Docker Compose for local runs; CI runs unit tests and the eval harness.
 
-Current prototype in `src/copilot/` implements the safety gate and a dependency-free BM25 retrieval baseline so the eval harness can run before any model API is wired in.
+Current prototype in `src/copilot/` implements the safety gate, a dependency-free BM25 retrieval baseline, and the LLM layer; the eval harness runs without any model API via a mock provider.
 
 ## Evaluation
 
@@ -60,7 +60,7 @@ See [docs/eval-plan.md](docs/eval-plan.md) and [evals/seed_questions.jsonl](eval
 - [x] Live fetch of two public FQHC FAQ pages (66 chunks, 2026-12-21; cached locally, not redistributed)
 - [ ] Per-clinic retrieval scoping (multi-clinic index can cite the wrong clinic)
 - [ ] Vector retrieval + reranking; hybrid fusion
-- [ ] LLM answering layer with citation enforcement
+- [x] LLM answering layer with citation enforcement (Anthropic/OpenAI via `ANTHROPIC_API_KEY`/`OPENAI_API_KEY`; unvalidated output never shown — extractive fallback)
 - [ ] Feedback capture + staff review queue UI
 - [ ] Eval dashboard; bilingual consistency checks
 - [ ] Demo deployment
