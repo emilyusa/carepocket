@@ -54,6 +54,7 @@ See [docs/eval-plan.md](docs/eval-plan.md) and [evals/seed_questions.jsonl](eval
 - [x] Cost guidance layer (financial assistance, cash price/good-faith estimate, 340B, payment plans) — see [docs/pricing-guide.md](docs/pricing-guide.md)
 - [ ] Hospital price-file (MRF) ingestion for cited per-service prices
 - [x] Opt-in private profile (consent-enforced, user-owned, export/delete) — see [docs/private-profile.md](docs/private-profile.md)
+- [x] Visit communication: multimodal input (voice/photo/video) → traceable bilingual visit summary + plain-language glossary cards — see [docs/visit-communication.md](docs/visit-communication.md)
 - [x] BM25 retrieval baseline + seed eval set
 - [x] Ingestion v0 (markdown → chunks with source metadata); candidate public sources recorded in `data/SOURCES.md`
 - [x] Live fetch of two public FQHC FAQ pages (66 chunks, 2026-12-21; cached locally, not redistributed)
