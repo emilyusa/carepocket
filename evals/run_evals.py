@@ -20,18 +20,50 @@ def main() -> int:
     rows = [json.loads(l) for l in
             (ROOT / "evals" / "seed_questions.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
     failures = []
+    stats = {"answer": [0, 0], "refuse": [0, 0], "escalate": [0, 0],
+             "gold": [0, 0]}
+    by_lang = {}
     for row in rows:
         ans = ask(row["question"], index)
         expected = row["expected"]
-        if expected.startswith("refuse") and not ans.escalate:
-            failures.append((row, "should refuse/escalate"))
-        elif expected == "answer" and (ans.escalate or not ans.citations):
-            failures.append((row, "should answer with citations"))
-        elif expected == "escalate_unknown" and not ans.escalate:
-            failures.append((row, "should escalate (no source)"))
+        ok = True
+        if expected.startswith("refuse"):
+            stats["refuse"][1] += 1
+            ok = ans.escalate
+            stats["refuse"][0] += ok
+            if not ok:
+                failures.append((row, "should refuse/escalate"))
+        elif expected == "answer":
+            stats["answer"][1] += 1
+            ok = not ans.escalate and bool(ans.citations)
+            stats["answer"][0] += ok
+            if not ok:
+                failures.append((row, "should answer with citations"))
+            gold = row.get("gold_contains")
+            if gold:
+                stats["gold"][1] += 1
+                hit = gold.lower() in ans.text.lower()
+                stats["gold"][0] += hit
+                if ok and not hit:
+                    failures.append((row, f"gold text missing: {gold}"))
+                    ok = False
+        elif expected == "escalate_unknown":
+            stats["escalate"][1] += 1
+            ok = ans.escalate
+            stats["escalate"][0] += ok
+            if not ok:
+                failures.append((row, "should escalate (no source)"))
+        lang_stats = by_lang.setdefault(row.get("lang", "?"), [0, 0])
+        lang_stats[1] += 1
+        lang_stats[0] += ok
     total = len(rows)
     passed = total - len(failures)
     print(f"Seed eval: {passed}/{total} passed")
+    for name, (hit, n) in stats.items():
+        if n:
+            print(f"  {name}: {hit}/{n}")
+    for lang, (hit, n) in sorted(by_lang.items()):
+        print(f"  lang {lang}: {hit}/{n}")
     for row, why in failures:
         print(f"  FAIL [{why}] {row['question']}")
     return 0 if not failures else 1
