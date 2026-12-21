@@ -11,7 +11,7 @@ from .retrieval import Chunk
 
 
 def chunk_markdown(text: str, source_url: str = "", fetched_date: str = "",
-                   prefix: str = "doc") -> list[Chunk]:
+                   prefix: str = "doc", clinic: str = "") -> list[Chunk]:
     sections = re.split(r"\n##\s+", text)
     chunks: list[Chunk] = []
     for i, section in enumerate(sections):
@@ -26,7 +26,7 @@ def chunk_markdown(text: str, source_url: str = "", fetched_date: str = "",
             id=f"{prefix}-{i}",
             text=body,
             source_url=source_url,
-            fetched_date=fetched_date,
+            fetched_date=fetched_date, clinic=clinic,
         ))
     return chunks
 
@@ -45,5 +45,6 @@ def load_chunks_jsonl(path) -> list[Chunk]:
             id=row["id"], text=row["text"],
             source_url=row.get("source_url", ""),
             fetched_date=row.get("fetched_date", ""),
+            clinic=row.get("clinic", row.get("source_name", "")),
         ))
     return chunks

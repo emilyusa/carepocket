@@ -2,7 +2,7 @@
 
 An AI patient-navigator / community-health-worker copilot: a trilingual (English / Español / 中文), citation-grounded assistant for safety-net clinic **access workflows** — appointments, pharmacy refills, insurance-enrollment paperwork, transportation, and language help — built for patients who are too often shut out of the healthcare system, and for the front-line staff who serve them.
 
-> Status: working prototype (started December 2026). Architecture, safety policy, retrieval prototype, eval runner (seed set 20/20 incl. Spanish, 2026-12-21), LLM answering layer with citation enforcement (live-verified 2026-12-21, see [docs/live-demo-2026-12-21.md](docs/live-demo-2026-12-21.md)), and demo are in place; staff review UI and demo deployment are next. See [docs/week1-plan.md](docs/week1-plan.md).
+> Status: working prototype (started December 2026). Architecture, safety policy, retrieval prototype, eval runner (seed set 60 questions, 59/60 with per-language metrics, 2026-12-21), LLM answering layer with citation enforcement (live-verified 2026-12-21, see [docs/live-demo-2026-12-21.md](docs/live-demo-2026-12-21.md)), and demo are in place; staff review UI and demo deployment are next. See [docs/week1-plan.md](docs/week1-plan.md).
 
 ## How this differs from symptom-checker / consultation AI
 
@@ -82,10 +82,10 @@ See [docs/eval-plan.md](docs/eval-plan.md) and [evals/seed_questions.jsonl](eval
 - [x] BM25 retrieval baseline + seed eval set
 - [x] Ingestion v0 (markdown → chunks with source metadata); candidate public sources recorded in `data/SOURCES.md`
 - [x] Live fetch of two public FQHC FAQ pages (66 chunks, 2026-12-21; cached locally, not redistributed)
-- [ ] Per-clinic retrieval scoping (multi-clinic index can cite the wrong clinic)
+- [x] Per-clinic retrieval scoping (never cites another clinic's documents)
 - [ ] Vector retrieval + reranking; hybrid fusion
 - [x] LLM answering layer with citation enforcement (Anthropic/OpenAI via `ANTHROPIC_API_KEY`/`OPENAI_API_KEY`; unvalidated output never shown — extractive fallback)
-- [ ] Feedback capture + staff review queue UI
+- [x] Feedback capture + staff review queue (not-helpful/escalations queue for staff; reviewed failures export as eval cases) — UI next
 - [ ] Eval dashboard; bilingual consistency checks
 - [ ] Demo deployment
 

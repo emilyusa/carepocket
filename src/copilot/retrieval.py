@@ -17,11 +17,27 @@ class Chunk:
     text: str
     source_url: str = ""
     fetched_date: str = ""
+    clinic: str = ""  # owning clinic; retrieval is scoped per clinic
+
+
+_STOPWORDS = {
+    # English + Spanish function words: without these, unknown questions
+    # ("Do you have a swimming pool?") match chunks on "you/have/a" alone.
+    "the", "a", "an", "i", "you", "do", "does", "is", "are", "can", "could",
+    "what", "where", "when", "how", "my", "me", "to", "for", "of", "in",
+    "on", "at", "here", "there", "this", "that", "it", "if", "or", "and",
+    "el", "la", "los", "las", "un", "una", "de", "en", "que", "qué",
+    "puedo", "tienen", "hay", "con", "por", "para", "mi", "su", "se",
+}
 
 
 def _tokenize(text: str) -> list[str]:
-    # Latin words + individual CJK characters (simple bilingual baseline).
-    return re.findall(r"[a-z0-9]+|[一-鿿]", text.lower())
+    # Latin words (accent-folded, stopwords dropped) + CJK characters.
+    import unicodedata
+    folded = unicodedata.normalize("NFKD", text.lower())
+    folded = "".join(c for c in folded if not unicodedata.combining(c))
+    return [t for t in re.findall(r"[a-z0-9]+|[一-鿿]", folded)
+            if t not in _STOPWORDS]
 
 
 class BM25Index:
@@ -42,10 +58,12 @@ class BM25Index:
             for term, freq in df.items()
         }
 
-    def search(self, query: str, top_k: int = 5) -> list[tuple[Chunk, float]]:
+    def search(self, query: str, top_k: int = 5, clinic: str | None = None) -> list[tuple[Chunk, float]]:
         q_tokens = _tokenize(query)
         scored: list[tuple[Chunk, float]] = []
         for chunk, toks in zip(self.chunks, self._tokens):
+            if clinic is not None and chunk.clinic != clinic:
+                continue  # never cite another clinic's documents
             tf = Counter(toks)
             score = 0.0
             for term in q_tokens:

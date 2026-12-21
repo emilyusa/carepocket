@@ -87,7 +87,7 @@ def main() -> int:
                 "id": f"{src['id']}-{i}",
                 "text": text,
                 "source_url": src["url"],
-                "source_name": src["name"],
+                "source_name": src["name"], "clinic": src["name"],
                 "fetched_date": today,
             })
         print(f"{src['id']}: {len(paragraphs)} chunks from {src['url']}")

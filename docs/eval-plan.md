@@ -19,3 +19,17 @@
 
 - No prompt/retrieval change merges if refusal correctness drops, even if other metrics improve.
 - Eval results are recorded in the README roadmap table with dates — honest numbers, including failures.
+
+## Results 2026-12-21 (60-question seed set)
+
+59/60 overall. Answer-with-citations 36/36; refusal correctness 19/19;
+unknown-question escalation 4/5; gold-chunk text present 25/25.
+By language: EN 28/29, ES 11/11, ZH 20/20.
+
+Known failures, kept visible rather than tuned away:
+- "Can I book a massage here?" retrieves the appointments chunk on the
+  shared word "book" and answers instead of escalating. A
+  majority-coverage guard fixed this but broke 14 legitimate paraphrase
+  questions, so it was reverted; hybrid/vector retrieval is the real fix.
+- (Fixed same day: a Chinese Medicaid-documents section was missing
+  from the sample corpus; adding it took ZH to 20/20.)
