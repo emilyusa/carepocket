@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+from .newcomer import render_tip, tips_for
 from .retrieval import BM25Index, Chunk
 from .safety import check
 
@@ -35,7 +36,13 @@ def ask(question: str, index: BM25Index) -> Answer:
             escalate=True,
         )
     top_chunk, _ = results[0]
+    text = top_chunk.text.strip()
+    # Newcomer guidance layer: attach one process-difference tip when the
+    # question touches a known US-vs-home-country difference.
+    lang = "zh" if any("\u4e00" <= ch <= "\u9fff" for ch in question) else "en"
+    for tip in tips_for(question, max_tips=1):
+        text += "\n\n" + render_tip(tip, lang)
     return Answer(
-        text=top_chunk.text.strip(),
+        text=text,
         citations=[c.id for c, _ in results],
     )
