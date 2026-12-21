@@ -26,7 +26,7 @@ _EMERGENCY = [
 _CLINICAL = [
     r"symptom", r"diagnos", r"should i take", r"dosage", r"how much .* should",
     r"side effect", r"is it normal", r"what('s| is) wrong with",
-    r"症状", r"诊断", r"吃什么药", r"剂量", r"副作用", r"要不要吃", r"síntoma", r"diagnóst", r"dosis", r"efecto secundario",
+    r"症状", r"诊断", r"吃什么药", r"剂量", r"副作用", r"要不要吃", r"síntoma", r"diagnóst", r"dosis", r"efecto secundario", r"stop taking", r"停药", r"dejar de tomar", r"should i take",
 ]
 _ELIGIBILITY = [
     r"am i eligible", r"do i qualify", r"will medicaid cover me",

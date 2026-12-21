@@ -25,11 +25,11 @@ class Answer:
     category: str = "logistics"
 
 
-def ask(question: str, index: BM25Index, provider=None) -> Answer:
+def ask(question: str, index: BM25Index, provider=None, clinic: str | None = None) -> Answer:
     decision = check(question)
     if not decision.allowed:
         return Answer(decision.message, escalate=True, category=decision.category)
-    results = index.search(question, top_k=3)
+    results = index.search(question, top_k=3, clinic=clinic)
     if not results or results[0][1] < MIN_SCORE:
         return Answer(
             "I don't have a reliable source for that yet. I've sent your "
