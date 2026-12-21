@@ -9,6 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 from .newcomer import render_tip, tips_for
+from .pricing import cost_tips_for, render_cost_tip
 from .retrieval import BM25Index, Chunk
 from .safety import check
 
@@ -42,6 +43,9 @@ def ask(question: str, index: BM25Index) -> Answer:
     lang = "zh" if any("\u4e00" <= ch <= "\u9fff" for ch in question) else "en"
     for tip in tips_for(question, max_tips=1):
         text += "\n\n" + render_tip(tip, lang)
+    # Cost guidance layer: price-sensitive users get one money-saving tip.
+    for tip in cost_tips_for(question, max_tips=1):
+        text += "\n\n" + render_cost_tip(tip, lang)
     return Answer(
         text=text,
         citations=[c.id for c, _ in results],
