@@ -41,7 +41,7 @@ TIPS: tuple[Tip, ...] = (
     ),
     Tip(
         id="appointment-culture",
-        triggers=(r"appointment", r"walk[- ]?in", r"预约", r"挂号", r"直接去"),
+        triggers=(r"cita", r"appointment", r"walk[- ]?in", r"预约", r"挂号", r"直接去"),
         title_en="Appointments are the norm; walk-ins are limited",
         title_zh="以预约为主，直接上门名额有限",
         body_en=("Unlike same-day registration at many hospitals in China, "
@@ -69,7 +69,7 @@ TIPS: tuple[Tip, ...] = (
     ),
     Tip(
         id="no-insurance-sliding-scale",
-        triggers=(r"no insurance", r"uninsured", r"don't have insurance", r"without insurance", r"没有保险", r"没保险", r"没有医保", r"付不起"),
+        triggers=(r"no tengo seguro", r"sin seguro", r"no insurance", r"uninsured", r"don't have insurance", r"without insurance", r"没有保险", r"没保险", r"没有医保", r"付不起"),
         title_en="No insurance does not mean no care",
         title_zh="没有保险也能看病",
         body_en=("Community health centers (FQHCs) see patients regardless "
@@ -98,7 +98,7 @@ TIPS: tuple[Tip, ...] = (
     ),
     Tip(
         id="pharmacy-refills",
-        triggers=(r"refill", r"prescription", r"续药", r"处方", r"买药", r"药房"),
+        triggers=(r"receta", r"refill", r"prescription", r"续药", r"处方", r"买药", r"药房"),
         title_en="Prescriptions and refills go through the pharmacy",
         title_zh="处方和续药走药房流程",
         body_en=("Many medicines that are sold over the counter in China "
@@ -151,6 +151,10 @@ def tips_for(question: str, max_tips: int = 1) -> list[Tip]:
 
 
 def render_tip(tip: Tip, lang: str = "zh") -> str:
+    if lang == "es":
+        from .i18n_es import NEWCOMER_TIPS_ES
+        title, body = NEWCOMER_TIPS_ES.get(tip.id, (tip.title_en, tip.body_en))
+        return f"Consejo para recién llegados — {title}: {body}"
     if lang == "en":
         return f"Newcomer tip — {tip.title_en}: {tip.body_en}"
     return f"新移民提示 — {tip.title_zh}：{tip.body_zh}"

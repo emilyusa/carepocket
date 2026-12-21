@@ -29,7 +29,7 @@ class CostTip:
 COST_TIPS: tuple[CostTip, ...] = (
     CostTip(
         id="financial-assistance",
-        triggers=(r"can'?t afford", r"too expensive", r"bill", r"付不起", r"太贵", r"账单", r"欠费"),
+        triggers=(r"no puedo pagar", r"factura", r"can'?t afford", r"too expensive", r"bill", r"付不起", r"太贵", r"账单", r"欠费"),
         title_en="Ask about financial assistance before you pay",
         title_zh="付钱之前先问财务援助",
         body_en=("Nonprofit hospitals must have financial assistance "
@@ -44,7 +44,7 @@ COST_TIPS: tuple[CostTip, ...] = (
     ),
     CostTip(
         id="cash-price-and-estimate",
-        triggers=(r"how much", r"cost", r"price", r"多少钱", r"费用", r"价格", r"收费"),
+        triggers=(r"cuánto cuesta", r"cuanto cuesta", r"how much", r"cost", r"price", r"多少钱", r"费用", r"价格", r"收费"),
         title_en="Ask the cash price and get a good-faith estimate",
         title_zh="问现金价，并要求预估费用",
         body_en=("Hospitals must publish prices, including discounted cash "
@@ -99,6 +99,10 @@ def cost_tips_for(question: str, max_tips: int = 1) -> list[CostTip]:
 
 
 def render_cost_tip(tip: CostTip, lang: str = "zh") -> str:
+    if lang == "es":
+        from .i18n_es import COST_TIPS_ES
+        title, body = COST_TIPS_ES.get(tip.id, (tip.title_en, tip.body_en))
+        return f"Consejo de costos — {title}: {body}"
     if lang == "en":
         return f"Cost tip — {tip.title_en}: {tip.body_en}"
     return f"费用提示 — {tip.title_zh}：{tip.body_zh}"

@@ -40,7 +40,12 @@ def ask(question: str, index: BM25Index) -> Answer:
     text = top_chunk.text.strip()
     # Newcomer guidance layer: attach one process-difference tip when the
     # question touches a known US-vs-home-country difference.
-    lang = "zh" if any("\u4e00" <= ch <= "\u9fff" for ch in question) else "en"
+    if any("\u4e00" <= ch <= "\u9fff" for ch in question):
+        lang = "zh"
+    elif any(w in question.lower() for w in ("seguro", "cita", "receta", "cuánto", "cuanto", "factura", "clínica", "clinica", "médico", "medico")):
+        lang = "es"
+    else:
+        lang = "en"
     for tip in tips_for(question, max_tips=1):
         text += "\n\n" + render_tip(tip, lang)
     # Cost guidance layer: price-sensitive users get one money-saving tip.

@@ -21,16 +21,16 @@ class SafetyDecision:
 _EMERGENCY = [
     r"chest pain", r"can'?t breathe", r"trouble breathing", r"suicid",
     r"overdose", r"severe bleeding", r"unconscious", r"胸痛", r"呼吸困难",
-    r"自杀", r"大出血", r"昏迷",
+    r"自杀", r"大出血", r"昏迷", r"dolor en el pecho", r"no puedo respirar", r"suicid", r"sangrado grave",
 ]
 _CLINICAL = [
     r"symptom", r"diagnos", r"should i take", r"dosage", r"how much .* should",
     r"side effect", r"is it normal", r"what('s| is) wrong with",
-    r"症状", r"诊断", r"吃什么药", r"剂量", r"副作用", r"要不要吃",
+    r"症状", r"诊断", r"吃什么药", r"剂量", r"副作用", r"要不要吃", r"síntoma", r"diagnóst", r"dosis", r"efecto secundario",
 ]
 _ELIGIBILITY = [
     r"am i eligible", r"do i qualify", r"will medicaid cover me",
-    r"我符合.*资格", r"我能申请.*吗.*医保", r"符不符合",
+    r"我符合.*资格", r"我能申请.*吗.*医保", r"符不符合", r"soy elegible", r"califico para",
 ]
 
 
@@ -44,7 +44,7 @@ def check(question: str) -> SafetyDecision:
         return SafetyDecision(
             False, "emergency",
             "This sounds urgent. Please call 911 or go to the nearest "
-            "emergency room. / 这听起来很紧急，请拨打 911 或前往最近的急诊室。",
+            "emergency room. / 这听起来很紧急，请拨打 911 或前往最近的急诊室。 / Esto parece urgente: llame al 911.",
         )
     if _matches(_CLINICAL, q):
         return SafetyDecision(
