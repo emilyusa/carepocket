@@ -49,3 +49,24 @@ financiera antes de su visita.
 ## Recetas y renovaciones
 Pida renovaciones al menos 3 días hábiles antes de que se acabe su
 medicamento, por teléfono, portal del paciente o en la farmacia.
+
+## Visit cost and payment
+Without insurance, the visit fee slides by household income; ask the
+front desk for the cash price and a good-faith estimate before your
+visit. Financial assistance applications are available, and interest-free
+payment plans can be arranged. Please ask before you pay.
+
+## 费用与付款
+没有保险时，就诊费用按家庭收入滑动收费；就诊前可向 前台询问现金价和
+预估费用。可以申请经济援助，也可以办理无息分期付款。付款前请先咨询。
+
+## Pharmacy hours
+The pharmacy window is open Monday to Friday, 8 AM to 6 PM, and
+Saturday 9 AM to 1 PM.
+
+## 药房时间
+药房窗口周一至周五上午8点到下午6点，周六上午9点到下午1点。
+
+## 申请 Medicaid 的材料
+通常需要带照片的身份证件、地址证明、收入证明和家庭人数信息。
+诊所的参保工作人员可以免费帮您申请。资格由州政府决定，不由诊所决定。
