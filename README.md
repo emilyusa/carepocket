@@ -1,6 +1,6 @@
-# Community Health Access Copilot
+# Pocket Health Navigator · 随身就医问询
 
-A bilingual, citation-grounded assistant for safety-net clinic **access workflows** — appointments, pharmacy refills, insurance-enrollment paperwork, transportation, and language help — built for patients who are too often shut out of the healthcare system, and for the front-line staff who serve them.
+An AI patient-navigator / community-health-worker copilot: a trilingual (English / 中文 / Español), citation-grounded assistant for safety-net clinic **access workflows** — appointments, pharmacy refills, insurance-enrollment paperwork, transportation, and language help — built for patients who are too often shut out of the healthcare system, and for the front-line staff who serve them.
 
 > Status: early build (started December 2026). Architecture, safety policy, retrieval prototype, eval runner (seed set 16/16, 2026-12-21), and demo are in place; the LLM answering layer and staff review UI are next. See [docs/week1-plan.md](docs/week1-plan.md).
 
@@ -10,7 +10,7 @@ Many low-income people lack stable, long-term health coverage and cannot get tim
 
 ## What it does (and refuses to do)
 
-Answers logistics/process questions in English or Chinese, grounded in clinic-published source documents, with citations:
+Answers logistics/process questions in English, Chinese, or Spanish, grounded in clinic-published source documents, with citations. It does the work of a patient navigator / community health worker — process, barriers, resources, cost, communication prep — keeps the navigator's non-clinical boundary, and escalates to a human navigator/CHW when it cannot help:
 
 - "I don't have insurance. Can I still be seen? What should I bring?"
 - "How do I request a prescription refill, and how long does it take?"
@@ -24,7 +24,7 @@ Hard safety boundary — it does **not** diagnose, interpret symptoms, recommend
 Low-income recent immigrants may need this most, and their hardest problems
 are often process problems — habits from the care system at home applied to
 a US system that works differently. A guidance layer attaches one short
-bilingual "how it works here" tip to answers when a question touches a known
+trilingual "how it works here" tip to answers when a question touches a known
 difference (primary-care-first vs. going straight to a hospital, appointment
 culture, ER vs. urgent care, in-network rules, sliding-scale care without
 insurance, prescription/refill norms, free interpreter rights, preventive
