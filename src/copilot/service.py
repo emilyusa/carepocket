@@ -1,8 +1,9 @@
-"""Answer service v0: safety gate -> retrieval -> cited extractive answer.
+"""Answer service: safety gate -> retrieval -> grounded answer.
 
-The LLM layer will replace the extractive answer; the contract stays:
-answer only from retrieved chunks, always with citations, escalate when
-retrieval is weak.
+With an LLM provider configured, answers are generated from retrieved
+chunks under citation enforcement (see llm.py); invalid or
+INSUFFICIENT model output falls back to the extractive answer or
+escalates. Without a provider, the extractive baseline answers.
 """
 from __future__ import annotations
 
@@ -24,7 +25,7 @@ class Answer:
     category: str = "logistics"
 
 
-def ask(question: str, index: BM25Index) -> Answer:
+def ask(question: str, index: BM25Index, provider=None) -> Answer:
     decision = check(question)
     if not decision.allowed:
         return Answer(decision.message, escalate=True, category=decision.category)
@@ -38,6 +39,11 @@ def ask(question: str, index: BM25Index) -> Answer:
         )
     top_chunk, _ = results[0]
     text = top_chunk.text.strip()
+    if provider is not None:
+        from .llm import grounded_answer
+        generated = grounded_answer(question, [c for c, _ in results], provider)
+        if generated is not None:
+            text = generated
     # Newcomer guidance layer: attach one process-difference tip when the
     # question touches a known US-vs-home-country difference.
     if any("\u4e00" <= ch <= "\u9fff" for ch in question):
