@@ -1,8 +1,32 @@
-# Pocket Health Navigator · 随身就医问询
+# Pocket Health Navigator · Navegador de Salud de Bolsillo · 随身就医问询
 
-An AI patient-navigator / community-health-worker copilot: a trilingual (English / 中文 / Español), citation-grounded assistant for safety-net clinic **access workflows** — appointments, pharmacy refills, insurance-enrollment paperwork, transportation, and language help — built for patients who are too often shut out of the healthcare system, and for the front-line staff who serve them.
+An AI patient-navigator / community-health-worker copilot: a trilingual (English / Español / 中文), citation-grounded assistant for safety-net clinic **access workflows** — appointments, pharmacy refills, insurance-enrollment paperwork, transportation, and language help — built for patients who are too often shut out of the healthcare system, and for the front-line staff who serve them.
 
 > Status: working prototype (started December 2026). Architecture, safety policy, retrieval prototype, eval runner (seed set 20/20 incl. Spanish, 2026-12-21), LLM answering layer with citation enforcement (live-verified 2026-12-21, see [docs/live-demo-2026-12-21.md](docs/live-demo-2026-12-21.md)), and demo are in place; staff review UI and demo deployment are next. See [docs/week1-plan.md](docs/week1-plan.md).
+
+## How this differs from symptom-checker / consultation AI
+
+Most health AI products answer *"what might be wrong with me?"* —
+symptom checkers, triage bots, AI doctors. Pocket Health Navigator
+answers the question that comes first for low-income and newcomer
+patients: *"how do I actually get care, and what will it cost me?"*
+
+| | Symptom / consultation AI | Pocket Health Navigator |
+|---|---|---|
+| Core question | What is my condition? | How do I access care? |
+| Clinical advice | Diagnosis, triage, treatment | **None — non-clinical by design**, refuses and routes to staff |
+| Knowledge source | Medical literature / model memory | **This clinic's own published documents**, cited per sentence |
+| When unsure | Often still answers | **Escalates to a human navigator/CHW** instead of guessing |
+| Prices | Rarely addressed | **Cost guidance built in**: financial assistance, cash price, 340B, payment plans; never invents a price |
+| Newcomer process | Not addressed | **US-vs-home-country process tips** (primary-care-first, appointments, ER vs urgent care, free interpreters) |
+| Languages | Usually English-first | **English / Español / 中文** across answers, refusals, tips, glossary |
+| Patient record | Account required, data monetized | **Opt-in private profile**, user-owned, export/delete, no immigration status collected |
+| Visit itself | Ends at advice | **Traceable visit summary** from voice/photo/video, every statement sourced, plain-language glossary |
+
+The human model is the patient navigator / community health worker
+(promotores de salud): process, barriers, resources, cost, and
+communication prep — with a hard non-clinical boundary and a human
+handoff. The AI scales that role; it does not replace the clinician.
 
 ## Why this exists
 
