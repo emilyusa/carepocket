@@ -2,7 +2,7 @@
 
 A bilingual, citation-grounded assistant for safety-net clinic **access workflows** — appointments, pharmacy refills, insurance-enrollment paperwork, transportation, and language help — built for patients who are too often shut out of the healthcare system, and for the front-line staff who serve them.
 
-> Status: early build (started December 2026). Architecture, safety policy, retrieval prototype, eval runner (seed set 16/16, 2026-12-21), and demo are in place; live-source ingestion, the LLM answering layer, and staff review UI are next. See [docs/week1-plan.md](docs/week1-plan.md).
+> Status: early build (started December 2026). Architecture, safety policy, retrieval prototype, eval runner (seed set 16/16, 2026-12-21), and demo are in place; the LLM answering layer and staff review UI are next. See [docs/week1-plan.md](docs/week1-plan.md).
 
 ## Why this exists
 
@@ -41,7 +41,8 @@ See [docs/eval-plan.md](docs/eval-plan.md) and [evals/seed_questions.jsonl](eval
 - [x] Safety policy + refusal routing
 - [x] BM25 retrieval baseline + seed eval set
 - [x] Ingestion v0 (markdown → chunks with source metadata); candidate public sources recorded in `data/SOURCES.md`
-- [ ] Live fetch of public clinic FAQs with freshness checks
+- [x] Live fetch of two public FQHC FAQ pages (66 chunks, 2026-12-21; cached locally, not redistributed)
+- [ ] Per-clinic retrieval scoping (multi-clinic index can cite the wrong clinic)
 - [ ] Vector retrieval + reranking; hybrid fusion
 - [ ] LLM answering layer with citation enforcement
 - [ ] Feedback capture + staff review queue UI
