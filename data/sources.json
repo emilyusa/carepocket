@@ -1,0 +1,14 @@
+[
+  {
+    "id": "chcwf",
+    "name": "Community Healthcare Center (Wichita Falls, TX) — FAQ",
+    "url": "https://www.chcwf.com/faqs/",
+    "kind": "fqhc_faq"
+  },
+  {
+    "id": "sayre",
+    "name": "Sayre Health Center (Philadelphia, PA) — FAQ",
+    "url": "https://www.sayrehealth.org/faq",
+    "kind": "fqhc_faq"
+  }
+]
