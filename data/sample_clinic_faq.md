@@ -35,3 +35,17 @@ Ask when you check in.
 ## 预约与改期
 改期请至少提前 24 小时致电诊所。当天预约名额有限，请尽早致电。
 口译服务免费，预约时请告知所需语言。
+
+## Atención sin seguro
+Los pacientes sin seguro son bienvenidos. Las tarifas se ajustan según
+los ingresos del hogar (escala móvil). Traiga identificación con foto y,
+si lo tiene, comprobante de ingresos. Nadie es rechazado por no poder pagar.
+
+## Costo de la visita
+El costo depende de su seguro. Sin seguro, la tarifa se ajusta según los
+ingresos del hogar. Pregunte por el precio en efectivo y la asistencia
+financiera antes de su visita.
+
+## Recetas y renovaciones
+Pida renovaciones al menos 3 días hábiles antes de que se acabe su
+medicamento, por teléfono, portal del paciente o en la farmacia.
