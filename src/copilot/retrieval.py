@@ -1,0 +1,62 @@
+"""Dependency-free BM25 retrieval baseline.
+
+Exists so the eval harness can measure retrieval quality before any
+embedding model or LLM API is wired in. Hybrid (BM25 + vector) comes next.
+"""
+from __future__ import annotations
+
+import math
+import re
+from collections import Counter
+from dataclasses import dataclass
+
+
+@dataclass
+class Chunk:
+    id: str
+    text: str
+    source_url: str = ""
+    fetched_date: str = ""
+
+
+def _tokenize(text: str) -> list[str]:
+    # Latin words + individual CJK characters (simple bilingual baseline).
+    return re.findall(r"[a-z0-9]+|[一-鿿]", text.lower())
+
+
+class BM25Index:
+    def __init__(self, chunks: list[Chunk], k1: float = 1.5, b: float = 0.75):
+        self.chunks = chunks
+        self.k1, self.b = k1, b
+        self._tokens = [_tokenize(c.text) for c in chunks]
+        self._avg_len = (
+            sum(len(t) for t in self._tokens) / len(self._tokens)
+            if self._tokens else 0.0
+        )
+        df: Counter[str] = Counter()
+        for toks in self._tokens:
+            df.update(set(toks))
+        n = len(chunks)
+        self._idf = {
+            term: math.log(1 + (n - freq + 0.5) / (freq + 0.5))
+            for term, freq in df.items()
+        }
+
+    def search(self, query: str, top_k: int = 5) -> list[tuple[Chunk, float]]:
+        q_tokens = _tokenize(query)
+        scored: list[tuple[Chunk, float]] = []
+        for chunk, toks in zip(self.chunks, self._tokens):
+            tf = Counter(toks)
+            score = 0.0
+            for term in q_tokens:
+                if term not in tf:
+                    continue
+                idf = self._idf.get(term, 0.0)
+                denom = tf[term] + self.k1 * (
+                    1 - self.b + self.b * len(toks) / (self._avg_len or 1)
+                )
+                score += idf * tf[term] * (self.k1 + 1) / denom
+            if score > 0:
+                scored.append((chunk, score))
+        scored.sort(key=lambda pair: pair[1], reverse=True)
+        return scored[:top_k]
