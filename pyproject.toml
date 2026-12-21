@@ -1,0 +1,8 @@
+[project]
+name = "health-access-copilot"
+version = "0.1.0"
+description = "Bilingual, citation-grounded assistant for safety-net clinic access workflows"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

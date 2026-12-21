@@ -1,0 +1,53 @@
+# Community Health Access Copilot
+
+A bilingual, citation-grounded assistant for safety-net clinic **access workflows** — appointments, pharmacy refills, insurance-enrollment paperwork, transportation, and language help — built for patients who are too often shut out of the healthcare system, and for the front-line staff who serve them.
+
+> Status: early build (started December 2026). Architecture, safety policy, retrieval prototype, eval runner (seed set 16/16, 2026-12-21), and demo are in place; live-source ingestion, the LLM answering layer, and staff review UI are next. See [docs/week1-plan.md](docs/week1-plan.md).
+
+## Why this exists
+
+Many low-income people lack stable, long-term health coverage and cannot get timely care when they fall ill. The barrier is often not medicine — it is process: not knowing whether a clinic will see you without insurance, what documents to bring, how a refill works, or how to reschedule. This project uses AI to make those routine processes faster and clearer, with human oversight where judgment matters.
+
+## What it does (and refuses to do)
+
+Answers logistics/process questions in English or Chinese, grounded in clinic-published source documents, with citations:
+
+- "I don't have insurance. Can I still be seen? What should I bring?"
+- "How do I request a prescription refill, and how long does it take?"
+- "How do I reschedule my appointment? Is interpreter help available?"
+- "What documents do I need to apply for Medicaid?" (document checklist navigation only)
+
+Hard safety boundary — it does **not** diagnose, interpret symptoms, recommend treatment, or advise on medication dosage. Clinical questions are refused and routed to clinic staff. Eligibility determinations are never made by the system.
+
+## Design principles
+
+1. **Citations or refusal.** Every factual answer cites its source document; if retrieval finds no adequate source, the system says so and escalates instead of guessing.
+2. **Feedback loop, not static FAQ.** Users mark answers helpful/not helpful; unhelpful answers enter a staff review queue and become evaluation cases. (This mirrors a production policy chatbot I built earlier, where user feedback and a growing stored Q&A corpus improved answer accuracy by 60%.)
+3. **Evaluation before tuning.** A seed eval set (see [evals/](evals/)) measures citation accuracy, refusal correctness, and bilingual consistency; changes are accepted only if evals improve.
+4. **Privacy by design.** No real patient data in this repo; sample data is synthetic. Production deployment would require HIPAA review, access controls, and audit logging.
+
+## Architecture
+
+See [docs/architecture.md](docs/architecture.md). Summary: FastAPI service; hybrid retrieval (BM25 + vector) over clinic documents in Postgres/pgvector; structured LLM outputs with citation enforcement; safety classifier in front of retrieval; feedback + review-queue tables; Docker Compose for local runs; CI runs unit tests and the eval harness.
+
+Current prototype in `src/copilot/` implements the safety gate and a dependency-free BM25 retrieval baseline so the eval harness can run before any model API is wired in.
+
+## Evaluation
+
+See [docs/eval-plan.md](docs/eval-plan.md) and [evals/seed_questions.jsonl](evals/seed_questions.jsonl).
+
+## Roadmap
+
+- [x] Safety policy + refusal routing
+- [x] BM25 retrieval baseline + seed eval set
+- [x] Ingestion v0 (markdown → chunks with source metadata); candidate public sources recorded in `data/SOURCES.md`
+- [ ] Live fetch of public clinic FAQs with freshness checks
+- [ ] Vector retrieval + reranking; hybrid fusion
+- [ ] LLM answering layer with citation enforcement
+- [ ] Feedback capture + staff review queue UI
+- [ ] Eval dashboard; bilingual consistency checks
+- [ ] Demo deployment
+
+## Author
+
+Chunyan (Emily) Li — backend/applied AI engineer; Washington Pharmacy Assistant License holder.

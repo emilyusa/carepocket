@@ -1,0 +1,14 @@
+# Local development stack (planned services; app service added with FastAPI layer)
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: copilot
+      POSTGRES_USER: copilot
+      POSTGRES_PASSWORD: copilot_dev_only
+    ports:
+      - "5432:5432"
+    volumes:
+      - copilot_db:/var/lib/postgresql/data
+volumes:
+  copilot_db:
