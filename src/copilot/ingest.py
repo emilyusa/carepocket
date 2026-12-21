@@ -29,3 +29,21 @@ def chunk_markdown(text: str, source_url: str = "", fetched_date: str = "",
             fetched_date=fetched_date,
         ))
     return chunks
+
+
+def load_chunks_jsonl(path) -> list[Chunk]:
+    """Load chunks written by fetch_sources (data/cache/chunks.jsonl)."""
+    import json
+    import pathlib
+
+    chunks: list[Chunk] = []
+    for line in pathlib.Path(path).read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        row = json.loads(line)
+        chunks.append(Chunk(
+            id=row["id"], text=row["text"],
+            source_url=row.get("source_url", ""),
+            fetched_date=row.get("fetched_date", ""),
+        ))
+    return chunks
