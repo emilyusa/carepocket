@@ -19,6 +19,17 @@ Answers logistics/process questions in English or Chinese, grounded in clinic-pu
 
 Hard safety boundary — it does **not** diagnose, interpret symptoms, recommend treatment, or advise on medication dosage. Clinical questions are refused and routed to clinic staff. Eligibility determinations are never made by the system.
 
+## Newcomer guidance
+
+Low-income recent immigrants may need this most, and their hardest problems
+are often process problems — habits from the care system at home applied to
+a US system that works differently. A guidance layer attaches one short
+bilingual "how it works here" tip to answers when a question touches a known
+difference (primary-care-first vs. going straight to a hospital, appointment
+culture, ER vs. urgent care, in-network rules, sliding-scale care without
+insurance, prescription/refill norms, free interpreter rights, preventive
+care). See [docs/newcomer-guide.md](docs/newcomer-guide.md).
+
 ## Design principles
 
 1. **Citations or refusal.** Every factual answer cites its source document; if retrieval finds no adequate source, the system says so and escalates instead of guessing.
@@ -39,6 +50,7 @@ See [docs/eval-plan.md](docs/eval-plan.md) and [evals/seed_questions.jsonl](eval
 ## Roadmap
 
 - [x] Safety policy + refusal routing
+- [x] Newcomer guidance layer (US-vs-China care-process tips, bilingual)
 - [x] BM25 retrieval baseline + seed eval set
 - [x] Ingestion v0 (markdown → chunks with source metadata); candidate public sources recorded in `data/SOURCES.md`
 - [x] Live fetch of two public FQHC FAQ pages (66 chunks, 2026-12-21; cached locally, not redistributed)
