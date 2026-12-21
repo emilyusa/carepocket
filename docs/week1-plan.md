@@ -4,7 +4,8 @@ Goal: a public repo that honestly shows architecture, safety thinking, a runnabl
 
 - [x] Repo skeleton: README, architecture, eval plan, safety gate, BM25 baseline, tests, CI
 - [x] Pick 2–3 public safety-net clinic FAQ sources; record URLs + access dates in `data/SOURCES.md` (candidates identified 2026-12-21; ingestion pending)
-- [x] Ingestion v0: markdown FAQ → chunks with source metadata (`src/copilot/ingest.py`); live fetch next
+- [x] Ingestion v0 + live fetch of both FQHC FAQ pages (`src/copilot/fetch_sources.py`, 66 chunks 2026-12-21, cache gitignored)
+- [ ] Per-clinic retrieval scoping
 - [ ] Grow seed eval set to 50 questions (EN + ZH pairs)
 - [x] Eval runner v0 (`evals/run_evals.py`): seed set 16/16 on 2026-12-21 after bilingual corpus + escalation threshold tuning
 - [x] Demo script (`demo.py`): 5 questions end-to-end (answer with citation, refusal, escalation)
