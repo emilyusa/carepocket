@@ -2,7 +2,7 @@
 
 An AI patient-navigator / community-health-worker copilot: a trilingual (English / 中文 / Español), citation-grounded assistant for safety-net clinic **access workflows** — appointments, pharmacy refills, insurance-enrollment paperwork, transportation, and language help — built for patients who are too often shut out of the healthcare system, and for the front-line staff who serve them.
 
-> Status: working prototype (started December 2026). Architecture, safety policy, retrieval prototype, eval runner (seed set 20/20 incl. Spanish, 2026-12-21), LLM answering layer with citation enforcement, and demo are in place; staff review UI and demo deployment are next. See [docs/week1-plan.md](docs/week1-plan.md).
+> Status: working prototype (started December 2026). Architecture, safety policy, retrieval prototype, eval runner (seed set 20/20 incl. Spanish, 2026-12-21), LLM answering layer with citation enforcement (live-verified 2026-12-21, see [docs/live-demo-2026-12-21.md](docs/live-demo-2026-12-21.md)), and demo are in place; staff review UI and demo deployment are next. See [docs/week1-plan.md](docs/week1-plan.md).
 
 ## Why this exists
 
