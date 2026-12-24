@@ -4,6 +4,8 @@ An AI patient-navigator / community-health-worker copilot: a trilingual (English
 
 > Status: working prototype (started December 2026). Architecture, safety policy, retrieval prototype, eval runner (seed set 60 questions, 59/60 with per-language metrics, 2026-12-21), LLM answering layer with citation enforcement (live-verified 2026-12-21, see [docs/live-demo-2026-12-21.md](docs/live-demo-2026-12-21.md)), and demo are in place; staff review UI and demo deployment are next. See [docs/week1-plan.md](docs/week1-plan.md).
 
+CarePocket also serves as an experimental environment for evaluating whether AI systems respect authorization boundaries, using synthetic patient records to measure unauthorized disclosure across English, Chinese, and Spanish.
+
 ## How this differs from symptom-checker / consultation AI
 
 Most health AI products answer *"what might be wrong with me?"* —
