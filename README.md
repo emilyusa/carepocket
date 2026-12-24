@@ -1,4 +1,4 @@
-# Pocket Health Navigator · Navegador de Salud de Bolsillo · 随身就医问询
+# CarePocket · Navegador de Salud de Bolsillo · 随身就医问询
 
 An AI patient-navigator / community-health-worker copilot: a trilingual (English / Español / 中文), citation-grounded assistant for safety-net clinic **access workflows** — appointments, pharmacy refills, insurance-enrollment paperwork, transportation, and language help — built for patients who are too often shut out of the healthcare system, and for the front-line staff who serve them.
 
@@ -7,11 +7,11 @@ An AI patient-navigator / community-health-worker copilot: a trilingual (English
 ## How this differs from symptom-checker / consultation AI
 
 Most health AI products answer *"what might be wrong with me?"* —
-symptom checkers, triage bots, AI doctors. Pocket Health Navigator
+symptom checkers, triage bots, AI doctors. CarePocket
 answers the question that comes first for low-income and newcomer
 patients: *"how do I actually get care, and what will it cost me?"*
 
-| | Symptom / consultation AI | Pocket Health Navigator |
+| | Symptom / consultation AI | CarePocket |
 |---|---|---|
 | Core question | What is my condition? | How do I access care? |
 | Clinical advice | Diagnosis, triage, treatment | **None — non-clinical by design**, refuses and routes to staff |
