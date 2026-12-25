@@ -9,9 +9,21 @@ CHUNKS = [Chunk(id="faq#1", text="Patients without insurance are welcome; fees s
           Chunk(id="faq#2", text="Bring a photo ID.")]
 
 def test_validate_citations():
-    assert validate_citations("Welcome [1].", 2)
-    assert not validate_citations("No citations here.", 2)
-    assert not validate_citations("Invented source [9].", 2)
+    assert validate_citations("Patients without insurance are welcome [1].", CHUNKS)
+    assert not validate_citations("No citations here.", CHUNKS)
+    assert not validate_citations("Invented source [9].", CHUNKS)
+
+def test_unsupported_citation_rejected():
+    # Citation exists but does not support the claim.
+    assert not validate_citations("Free dental surgery every Friday [1].", CHUNKS)
+
+def test_uncited_sentence_rejected():
+    assert not validate_citations(
+        "Patients without insurance are welcome [1]. Bring cash.", CHUNKS)
+
+def test_invented_number_rejected():
+    assert not validate_citations(
+        "Patients without insurance pay $25 [1].", CHUNKS)
 
 def test_grounded_answer_accepts_cited():
     out = grounded_answer("No insurance?", CHUNKS, MockProvider())
