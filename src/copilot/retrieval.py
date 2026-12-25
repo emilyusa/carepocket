@@ -81,3 +81,69 @@ class BM25Index:
                 scored.append((chunk, score))
         scored.sort(key=lambda pair: pair[1], reverse=True)
         return scored[:top_k]
+
+
+class HybridIndex(BM25Index):
+    """BM25 + TF-IDF cosine, fused with reciprocal rank fusion (RRF).
+
+    Dependency-free stand-in for BM25 + embedding retrieval: the
+    TF-IDF leg catches vocabulary overlap BM25 underweights, and RRF
+    merges rankings without score calibration. Swap the TF-IDF leg
+    for a real embedding model when one is wired in; the fusion and
+    the per-clinic scoping stay the same.
+    """
+
+    def __init__(self, chunks: list[Chunk], **kw):
+        super().__init__(chunks, **kw)
+        self._tfidf: list[dict[str, float]] = []
+        for toks in self._tokens:
+            tf = Counter(toks)
+            vec = {t: (1 + math.log(c)) * self._idf.get(t, 0.0)
+                   for t, c in tf.items()}
+            norm = math.sqrt(sum(v * v for v in vec.values())) or 1.0
+            self._tfidf.append({t: v / norm for t, v in vec.items()})
+
+    def _cosine_ranking(self, query: str, clinic: str | None):
+        q_tf = Counter(_tokenize(query))
+        q_vec = {t: (1 + math.log(c)) * self._idf.get(t, 0.0)
+                 for t, c in q_tf.items()}
+        norm = math.sqrt(sum(v * v for v in q_vec.values())) or 1.0
+        q_vec = {t: v / norm for t, v in q_vec.items()}
+        scored = []
+        for chunk, vec in zip(self.chunks, self._tfidf):
+            if clinic is not None and chunk.clinic != clinic:
+                continue
+            score = sum(q_vec.get(t, 0.0) * v for t, v in vec.items())
+            if score > 0:
+                scored.append((chunk, score))
+        scored.sort(key=lambda p: p[1], reverse=True)
+        return scored
+
+    def search(self, query: str, top_k: int = 5, clinic: str | None = None):
+        bm25 = super().search(query, top_k=20, clinic=clinic)
+        cosine = self._cosine_ranking(query, clinic)[:20]
+        fused: dict[str, list] = {}
+        for ranking in (bm25, cosine):
+            for rank, (chunk, _score) in enumerate(ranking):
+                entry = fused.setdefault(chunk.id, [chunk, 0.0])
+                entry[1] += 1.0 / (60 + rank + 1)  # RRF, k=60
+        results = sorted(fused.values(), key=lambda e: e[1], reverse=True)
+        # Keep BM25 magnitude for the service MIN_SCORE gate: rescale
+        # fused score by the top BM25 score so thresholds stay tuned.
+        scale = bm25[0][1] / results[0][1] if bm25 and results else 1.0
+        return [(chunk, score * scale) for chunk, score in results[:top_k]]
+
+
+def query_coverage(query: str, chunk: Chunk) -> float:
+    """Fraction of query content tokens present in the chunk.
+
+    The relevance gate hybrid retrieval alone cannot provide: a
+    question about a service the clinic does not offer ("book a
+    massage") lexically matches the appointments chunk on "book"
+    alone. Low coverage means the match is incidental -> escalate.
+    """
+    q_tokens = set(_tokenize(query))
+    if not q_tokens:
+        return 1.0
+    chunk_tokens = set(_tokenize(chunk.context + " " + chunk.text))
+    return len(q_tokens & chunk_tokens) / len(q_tokens)

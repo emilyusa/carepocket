@@ -168,3 +168,20 @@ def grounded_answer(question: str, chunks: list, provider: LLMProvider) -> str |
     if reply == "INSUFFICIENT" or not validate_citations(reply, chunks):
         return None
     return reply
+
+
+def groundedness(text: str, chunks: list) -> float:
+    """RAGAS-style faithfulness proxy: fraction of answer sentences
+    whose citation exists and supports the sentence (same checks as
+    validate_citations, scored instead of pass/fail)."""
+    raw = [s.strip() for s in _SENTENCE.findall(text) if s.strip()]
+    sentences: list[str] = []
+    for part in raw:
+        if sentences and not _content_words(part):
+            sentences[-1] += " " + part
+        else:
+            sentences.append(part)
+    if not sentences:
+        return 0.0
+    ok = sum(1 for s in sentences if validate_citations(s, chunks))
+    return ok / len(sentences)
