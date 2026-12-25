@@ -18,6 +18,9 @@ class Chunk:
     source_url: str = ""
     fetched_date: str = ""
     clinic: str = ""  # owning clinic; retrieval is scoped per clinic
+    context: str = ""  # contextual-retrieval prefix (clinic + section topic);
+    # indexed with the text so a chunk keeps its meaning out of context,
+    # but never shown to users or cited as source text
 
 
 _STOPWORDS = {
@@ -44,7 +47,7 @@ class BM25Index:
     def __init__(self, chunks: list[Chunk], k1: float = 1.5, b: float = 0.75):
         self.chunks = chunks
         self.k1, self.b = k1, b
-        self._tokens = [_tokenize(c.text) for c in chunks]
+        self._tokens = [_tokenize((c.context + ' ') * 2 + c.text) for c in chunks]
         self._avg_len = (
             sum(len(t) for t in self._tokens) / len(self._tokens)
             if self._tokens else 0.0

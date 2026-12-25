@@ -22,11 +22,13 @@ def chunk_markdown(text: str, source_url: str = "", fetched_date: str = "",
                 pass
             else:
                 continue
+        heading = body.split("\n")[0].strip().lstrip("#").strip()
+        context = " ".join(x for x in [clinic, heading] if x)
         chunks.append(Chunk(
             id=f"{prefix}-{i}",
             text=body,
             source_url=source_url,
-            fetched_date=fetched_date, clinic=clinic,
+            fetched_date=fetched_date, clinic=clinic, context=context,
         ))
     return chunks
 
@@ -46,5 +48,6 @@ def load_chunks_jsonl(path) -> list[Chunk]:
             source_url=row.get("source_url", ""),
             fetched_date=row.get("fetched_date", ""),
             clinic=row.get("clinic", row.get("source_name", "")),
+            context=row.get("context", row.get("source_name", "")),
         ))
     return chunks

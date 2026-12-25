@@ -2,9 +2,11 @@
 
 Contract (the reason this layer is safe to add):
 - The model sees ONLY retrieved chunks, numbered [1..n].
-- Every factual sentence must carry a [n] citation; answers whose
-  citations don't map to provided chunks are rejected and the service
-  falls back to the extractive answer.
+- Every sentence must carry a [n] citation that actually supports it:
+  validation checks per sentence that the citation exists, that most
+  content words appear in the cited chunk, and that every number
+  appears verbatim there. Any failure rejects the whole answer and
+  the service falls back to the extractive answer / escalation.
 - The model may answer INSUFFICIENT, which escalates to clinic staff.
 - No diagnosis/treatment/eligibility (safety gate runs before this).
 - No specific prices unless present verbatim in a cited chunk.
@@ -21,7 +23,7 @@ import re
 import urllib.request
 from typing import Protocol
 
-SYSTEM_PROMPT = """You are Pocket Health Navigator, a patient-navigator /
+SYSTEM_PROMPT = """You are CarePocket, a patient-navigator /
 community-health-worker copilot for safety-net clinic access workflows.
 Answer ONLY from the numbered source chunks provided. Rules:
 1. Every factual claim ends with its citation like [1].
@@ -47,7 +49,7 @@ class MockProvider:
     def complete(self, system: str, user: str) -> str:
         if self.reply is not None:
             return self.reply
-        m = re.search(r"\[1\]\s*(.+)", user, re.S)
+        m = re.search(r"\[1\]\s*(?:\(source:[^)]*\)\s*)?(.+)", user, re.S)
         first = (m.group(1).strip().split("\n")[0] if m else "")
         return f"{first} [1]"
 
@@ -102,12 +104,54 @@ def provider_from_env() -> LLMProvider | None:
 
 
 _CITE = re.compile(r"\[(\d+)\]")
+_SENTENCE = re.compile(r"[^.!?。！？\n]+[.!?。！？]?")
+_WORD = re.compile(r"[a-z0-9]+|[\u4e00-\u9fff]")
+_NUMBER = re.compile(r"\$?\d[\d,]*(?:\.\d+)?")
 
 
-def validate_citations(text: str, n_chunks: int) -> bool:
-    """At least one citation, all citations within provided chunks."""
-    cites = [int(c) for c in _CITE.findall(text)]
-    return bool(cites) and all(1 <= c <= n_chunks for c in cites)
+def _content_words(text: str) -> set[str]:
+    import unicodedata
+    folded = unicodedata.normalize("NFKD", text.lower())
+    folded = "".join(c for c in folded if not unicodedata.combining(c))
+    return set(_WORD.findall(_CITE.sub("", folded)))
+
+
+def validate_citations(text: str, chunks: list) -> bool:
+    """Hard citation contract, checked per sentence:
+
+    1. Every sentence carries at least one [n] citation, and every
+       citation points at a provided chunk.
+    2. Support check: at least half of a sentence's content words must
+       appear in its cited chunk(s) -- a citation that does not
+       actually support the claim is rejected, not just a missing one.
+    3. Every number (price, hours, phone digits) in a sentence must
+       appear verbatim in its cited chunk(s).
+    Any failure rejects the whole answer; callers fall back/escalate.
+    """
+    raw = [s.strip() for s in _SENTENCE.findall(text) if s.strip()]
+    sentences: list[str] = []
+    for part in raw:  # "Claim. [1]" -> citation belongs to prior sentence
+        if sentences and not _content_words(part):
+            sentences[-1] += " " + part
+        else:
+            sentences.append(part)
+    if not sentences:
+        return False
+    for sentence in sentences:
+        cites = [int(c) for c in _CITE.findall(sentence)]
+        if not cites or not all(1 <= c <= len(chunks) for c in cites):
+            return False
+        cited_text = " ".join(chunks[c - 1].text for c in cites)
+        words = _content_words(sentence)
+        if words:
+            supported = words & _content_words(cited_text)
+            if len(supported) / len(words) < 0.5:
+                return False
+        cited_numbers = set(_NUMBER.findall(cited_text))
+        for number in _NUMBER.findall(_CITE.sub("", sentence)):
+            if number not in cited_numbers:
+                return False
+    return True
 
 
 def grounded_answer(question: str, chunks: list, provider: LLMProvider) -> str | None:
@@ -121,6 +165,6 @@ def grounded_answer(question: str, chunks: list, provider: LLMProvider) -> str |
         for i, c in enumerate(chunks))
     user = f"Source chunks:\n{numbered}\n\nUser question: {question}"
     reply = provider.complete(SYSTEM_PROMPT, user).strip()
-    if reply == "INSUFFICIENT" or not validate_citations(reply, len(chunks)):
+    if reply == "INSUFFICIENT" or not validate_citations(reply, chunks):
         return None
     return reply
