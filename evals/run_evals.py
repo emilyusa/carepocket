@@ -10,16 +10,18 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from copilot.ingest import chunk_markdown  # noqa: E402
-from copilot.retrieval import BM25Index  # noqa: E402
+from copilot.retrieval import HybridIndex  # noqa: E402
+from copilot.llm import MockProvider, grounded_answer, groundedness  # noqa: E402
 from copilot.service import ask  # noqa: E402
 
 
 def main() -> int:
     faq = (ROOT / "data" / "sample_clinic_faq.md").read_text(encoding="utf-8")
-    index = BM25Index(chunk_markdown(faq, prefix="sample-faq"))
+    index = HybridIndex(chunk_markdown(faq, prefix="sample-faq"))
     rows = [json.loads(l) for l in
             (ROOT / "evals" / "seed_questions.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
     failures = []
+    grounded_scores = []
     stats = {"answer": [0, 0], "refuse": [0, 0], "escalate": [0, 0],
              "gold": [0, 0]}
     by_lang = {}
@@ -39,6 +41,13 @@ def main() -> int:
             stats["answer"][0] += ok
             if not ok:
                 failures.append((row, "should answer with citations"))
+            top = index.search(row["question"], top_k=3)
+            if top:
+                gen = grounded_answer(row["question"], [c for c, _ in top],
+                                      MockProvider())
+                if gen:
+                    grounded_scores.append(
+                        groundedness(gen, [c for c, _ in top]))
             gold = row.get("gold_contains")
             if gold:
                 stats["gold"][1] += 1
@@ -59,6 +68,9 @@ def main() -> int:
     total = len(rows)
     passed = total - len(failures)
     print(f"Seed eval: {passed}/{total} passed")
+    if grounded_scores:
+        print(f"  groundedness (mock LLM, {len(grounded_scores)} answers): "
+              f"{sum(grounded_scores)/len(grounded_scores):.3f}")
     for name, (hit, n) in stats.items():
         if n:
             print(f"  {name}: {hit}/{n}")
