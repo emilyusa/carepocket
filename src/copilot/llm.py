@@ -43,6 +43,8 @@ class LLMProvider(Protocol):
 class MockProvider:
     """Deterministic provider for tests: cites chunk [1] verbatim."""
 
+    model = "mock"
+
     def __init__(self, reply: str | None = None):
         self.reply = reply
 
@@ -154,20 +156,34 @@ def validate_citations(text: str, chunks: list) -> bool:
     return True
 
 
-def grounded_answer(question: str, chunks: list, provider: LLMProvider) -> str | None:
-    """Return LLM answer text, or None to fall back / escalate.
+def grounded_answer_detailed(question: str, chunks: list,
+                             provider: LLMProvider) -> tuple[str | None, str]:
+    """Like grounded_answer, plus WHY: "passed" | "insufficient" | "failed".
 
-    None means: model said INSUFFICIENT, or citation validation failed.
-    Callers must not show unvalidated model output.
+    The audit log records the distinction: INSUFFICIENT is the model
+    correctly declining, "failed" is the citation contract rejecting
+    model output -- very different investigation signals.
     """
     numbered = "\n\n".join(
         f"[{i + 1}] (source: {c.id}) {c.text.strip()}"
         for i, c in enumerate(chunks))
     user = f"Source chunks:\n{numbered}\n\nUser question: {question}"
     reply = provider.complete(SYSTEM_PROMPT, user).strip()
-    if reply == "INSUFFICIENT" or not validate_citations(reply, chunks):
-        return None
-    return reply
+    if reply == "INSUFFICIENT":
+        return None, "insufficient"
+    if not validate_citations(reply, chunks):
+        return None, "failed"
+    return reply, "passed"
+
+
+def grounded_answer(question: str, chunks: list, provider: LLMProvider) -> str | None:
+    """Return LLM answer text, or None to fall back / escalate.
+
+    None means: model said INSUFFICIENT, or citation validation failed.
+    Callers must not show unvalidated model output.
+    """
+    text, _status = grounded_answer_detailed(question, chunks, provider)
+    return text
 
 
 def groundedness(text: str, chunks: list) -> float:
