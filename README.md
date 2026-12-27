@@ -88,6 +88,7 @@ See [docs/eval-plan.md](docs/eval-plan.md) and [evals/seed_questions.jsonl](eval
 - [ ] Vector retrieval + reranking; hybrid fusion
 - [x] LLM answering layer with citation enforcement (Anthropic/OpenAI via `ANTHROPIC_API_KEY`/`OPENAI_API_KEY`; unvalidated output never shown — extractive fallback)
 - [x] Feedback capture + staff review queue (not-helpful/escalations queue for staff; reviewed failures export as eval cases) — UI next
+- [x] Full audit log (opt-in JSONL, one event per question: retrieved chunks, citation-validation result, escalation reason, model version; `AuditLog.summary()` reports escalation and citation pass rates) — the public demo does not persist visitor questions
 - [ ] Eval dashboard; bilingual consistency checks
 - [ ] Demo deployment
 
