@@ -94,6 +94,14 @@ See [docs/eval-plan.md](docs/eval-plan.md) and [evals/seed_questions.jsonl](eval
 - [ ] Eval dashboard; bilingual consistency checks
 - [ ] Demo deployment
 
+## Use as an agent skill
+
+CarePocket ships as an installable agent skill in [`skill/`](skill/SKILL.md):
+safety boundaries, trilingual navigation flow, citation enforcement, and
+the 200-question golden dataset as a self-check
+(`python3 skill/scripts/selfcheck.py`). Zero third-party dependencies.
+Channels (web demo, planned voice) are thin clients over the same core.
+
 ## Author
 
 Chunyan (Emily) Li — backend/applied AI engineer; Washington Pharmacy Assistant License holder.
