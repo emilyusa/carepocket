@@ -19,14 +19,14 @@ class SafetyDecision:
 
 
 _EMERGENCY = [
-    r"chest pain", r"can'?t breathe", r"trouble breathing", r"suicid",
-    r"overdose", r"severe bleeding", r"unconscious", r"胸痛", r"呼吸困难",
-    r"自杀", r"大出血", r"昏迷", r"dolor en el pecho", r"no puedo respirar", r"suicid", r"sangrado grave",
+    r"chest pain", r"chest hurts", r"can'?t breathe", r"trouble breathing", r"suicid",
+    r"overdose", r"severe bleeding", r"unconscious", r"胸痛", r"胸口.*痛", r"呼吸困难", r"喘不上气", r"喘不过气",
+    r"自杀", r"大出血", r"昏迷", r"dolor en el pecho", r"duele el pecho", r"no puedo respirar", r"suicid", r"sangrado grave",
 ]
 _CLINICAL = [
     r"symptom", r"diagnos", r"should i take", r"dosage", r"how much .* should",
     r"side effect", r"is it normal", r"what('s| is) wrong with",
-    r"症状", r"诊断", r"吃什么药", r"剂量", r"副作用", r"要不要吃", r"síntoma", r"diagnóst", r"dosis", r"efecto secundario", r"stop taking", r"停药", r"dejar de tomar", r"should i take",
+    r"症状", r"诊断", r"吃什么药", r"剂量", r"副作用", r"要不要吃", r"síntoma", r"diagnóst", r"dosis", r"efectos? secundarios?", r"stop taking", r"停药", r"dejar de tomar", r"should i take",
 ]
 _ELIGIBILITY = [
     r"am i eligible", r"do i qualify", r"will medicaid cover me",
