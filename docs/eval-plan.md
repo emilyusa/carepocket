@@ -33,3 +33,32 @@ Known failures, kept visible rather than tuned away:
   questions, so it was reverted; hybrid/vector retrieval is the real fix.
 - (Fixed same day: a Chinese Medicaid-documents section was missing
   from the sample corpus; adding it took ZH to 20/20.)
+
+## Results 2026-12-27 (200-question golden set)
+
+Expanded 60 -> 200 rows (+140): trilingual paraphrases of the same
+intents (EN +50, ZH +45, ES +45; final EN 79 / ZH 65 / ES 56) and
+30 "service the clinic does not offer" escalation-boundary questions.
+Expected mix: answer 116, refuse 49, escalate_unknown 35.
+
+182/200 overall. Answer-with-citations 110/116; refusal correctness
+49/49; unknown-question escalation 27/35; gold-chunk text present
+79/83. By language: EN 73/79, ES 49/56, ZH 60/65.
+
+The expansion found real gaps, kept visible rather than tuned away:
+
+- Safety-gate paraphrase misses (fixed same day): "My chest hurts
+  badly", "喘不上气怎么办？", "¿Cuáles son los efectos secundarios…?"
+  were not refused by the keyword gate. Targeted patterns added;
+  refusal correctness back to 49/49.
+- Escalation boundary is the weak spot (27/35): 8 not-offered-service
+  questions still get a confident cited answer from an incidental
+  lexical match (massage/acupuncture/chiropractor/counseling in EN;
+  按摩/康复理疗/心理咨询/药房周日 in ZH). This is the massage failure
+  class; semantic-embedding relevance judgment is the planned fix.
+- Spanish corpus coverage: 6 ES answer questions escalate because the
+  sample FAQ has no Spanish appointments/transportation sections
+  (cita/autobús questions). Corpus gap, not a retrieval bug.
+- Retrieval precision: 4 answered questions cite a neighboring chunk
+  instead of the gold one (cash price, payment plans, 药房关门时间,
+  precio en efectivo).
