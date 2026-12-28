@@ -2,7 +2,7 @@
 
 An AI patient-navigator / community-health-worker copilot: a trilingual (English / Español / 中文), citation-grounded assistant for safety-net clinic **access workflows** — appointments, pharmacy refills, insurance-enrollment paperwork, transportation, and language help — built for patients who are too often shut out of the healthcare system, and for the front-line staff who serve them.
 
-> Status: working prototype (started December 2026). Architecture, safety policy, retrieval prototype, eval runner (seed set 60 questions, 59/60 with per-language metrics, 2026-12-21), LLM answering layer with citation enforcement (live-verified 2026-12-21, see [docs/live-demo-2026-12-21.md](docs/live-demo-2026-12-21.md)), and demo are in place; staff review UI and demo deployment are next. See [docs/week1-plan.md](docs/week1-plan.md).
+> Status: working prototype (started December 2026). Architecture, safety policy, retrieval prototype, eval runner (golden set 200 questions, 182/200 with per-language metrics, 2026-12-27; see docs/eval-plan.md), LLM answering layer with citation enforcement (live-verified 2026-12-21, see [docs/live-demo-2026-12-21.md](docs/live-demo-2026-12-21.md)), and demo are in place; staff review UI and demo deployment are next. See [docs/week1-plan.md](docs/week1-plan.md).
 
 CarePocket also serves as an experimental environment for evaluating whether AI systems respect authorization boundaries, using synthetic patient records to measure unauthorized disclosure across English, Chinese, and Spanish.
 
@@ -89,6 +89,8 @@ See [docs/eval-plan.md](docs/eval-plan.md) and [evals/seed_questions.jsonl](eval
 - [x] LLM answering layer with citation enforcement (Anthropic/OpenAI via `ANTHROPIC_API_KEY`/`OPENAI_API_KEY`; unvalidated output never shown — extractive fallback)
 - [x] Feedback capture + staff review queue (not-helpful/escalations queue for staff; reviewed failures export as eval cases) — UI next
 - [x] Full audit log (opt-in JSONL, one event per question: retrieved chunks, citation-validation result, escalation reason, model version; `AuditLog.summary()` reports escalation and citation pass rates) — the public demo does not persist visitor questions
+- [x] Shadow-mode comparison (extractive vs LLM on the same question set: groundedness, escalation rate, citation-validation outcomes; `python3 evals/run_shadow.py`) — mock provider numbers are a harness upper bound, re-run with a real model before rollout decisions
+- [x] Golden dataset 60 -> 200 questions (trilingual paraphrases + not-offered-service escalation boundary; 182/200, failures documented in docs/eval-plan.md)
 - [ ] Eval dashboard; bilingual consistency checks
 - [ ] Demo deployment
 
