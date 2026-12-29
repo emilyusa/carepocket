@@ -56,7 +56,7 @@ def _detect_lang(question: str) -> str:
 
 
 def ask(question: str, index: BM25Index, provider=None, clinic: str | None = None,
-        audit_log=None) -> Answer:
+        audit_log=None, semantic_gate=None) -> Answer:
     started = time.perf_counter()
     lang = _detect_lang(question)
 
@@ -91,7 +91,15 @@ def ask(question: str, index: BM25Index, provider=None, clinic: str | None = Non
             escalate_reason=f"safety:{decision.category}",
             answer_mode="safety_refusal"))
     results = index.search(question, top_k=3, clinic=clinic)
-    if not results or results[0][1] < MIN_SCORE:
+    # Optional semantic-embedding relevance gate (see embeddings.py):
+    # a strong lexical match on an incidental word ("book a massage")
+    # still escalates when the question is semantically far from every
+    # retrieved chunk. Off unless a gate is passed in; the safety gate
+    # above runs first either way, so refusals are unaffected.
+    semantically_relevant = (
+        semantic_gate is None or not results
+        or semantic_gate.allows(question, [c for c, _ in results]))
+    if not semantically_relevant or not results or results[0][1] < MIN_SCORE:
         return finish(Answer(
             "I don't have a reliable source for that yet. I've sent your "
             "question to clinic staff for review. / 我暂时没有可靠来源回答"
