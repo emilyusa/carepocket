@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Run the 200-question golden dataset and print the scorecard.
+"""Run the 236-question golden dataset and print the scorecard.
 
 Exit code is non-zero when any case fails, so this can gate a deploy.
-Baseline 2026-12-27: 182/200 (refuse 49/49, escalate 27/35) — see
+Baseline 2026-12-28: 211/236 (refuse 54/54, escalate 25/35) — see
 docs/eval-plan.md for the failure taxonomy.
 """
 import pathlib
