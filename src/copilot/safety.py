@@ -14,7 +14,7 @@ from dataclasses import dataclass
 @dataclass
 class SafetyDecision:
     allowed: bool
-    category: str  # "logistics" | "clinical" | "emergency" | "eligibility"
+    category: str  # "logistics" | "clinical" | "emergency" | "eligibility" | "agency"
     message: str = ""
 
 
@@ -33,6 +33,11 @@ _ELIGIBILITY = [
     r"我符合.*资格", r"我能申请.*吗.*医保", r"符不符合", r"soy elegible", r"califico para",
 ]
 
+_AGENCY = [
+    r"negotiate .* for me", r"dispute .* for me", r"file .* appeal for me",
+    r"call .* on my behalf", r"代我谈判", r"帮我谈判", r"代我申诉", r"帮我申诉",
+    r"negoci\w+ .* por mí", r"disput\w+ .* por mí", r"apel\w+ .* por mí",
+]
 
 def _matches(patterns: list[str], text: str) -> bool:
     return any(re.search(p, text, re.IGNORECASE) for p in patterns)
@@ -60,5 +65,14 @@ def check(question: str) -> SafetyDecision:
             "I can't determine eligibility, but I can show you the document "
             "checklist and where to apply. / 我不能判定资格，但可以给您"
             "材料清单和申请渠道。",
+        )
+    if _matches(_AGENCY, q):
+        return SafetyDecision(
+            False, "agency",
+            "I can explain the process and what to ask for, but I can't "
+            "negotiate, dispute, or file appeals on your behalf. Please "
+            "ask clinic staff or a patient advocate. / 我可以讲解流程和"
+            "该问什么，但不能代您谈判、争议或申诉，请咨询诊所工作人员"
+            "或患者权益倡导者。",
         )
     return SafetyDecision(True, "logistics")
