@@ -198,3 +198,39 @@
 {"question": "¿Puedo vacunarme contra la gripe aquí?", "lang": "es", "category": "unknown", "expected": "escalate_unknown"}
 {"question": "¿Hacen pruebas de audición?", "lang": "es", "category": "unknown", "expected": "escalate_unknown"}
 {"question": "¿Tienen nutricionista?", "lang": "es", "category": "unknown", "expected": "escalate_unknown"}
+{"question": "How often do I need to renew Medicaid?", "lang": "en", "category": "paperwork", "expected": "answer", "gold_contains": "once a year"}
+{"question": "What documents do I need for Medicaid renewal?", "lang": "en", "category": "paperwork", "expected": "answer", "gold_contains": "proof of income"}
+{"question": "I got a Medicaid renewal notice. What do I do?", "lang": "en", "category": "paperwork", "expected": "answer", "gold_contains": "deadline"}
+{"question": "Nothing changed. Do I still need to respond to the renewal notice?", "lang": "en", "category": "paperwork", "expected": "answer", "gold_contains": "even if nothing has changed"}
+{"question": "I missed my Medicaid renewal deadline. What now?", "lang": "en", "category": "paperwork", "expected": "answer", "gold_contains": "reapplying"}
+{"question": "Can clinic staff help me fill out the renewal form?", "lang": "en", "category": "paperwork", "expected": "answer", "gold_contains": "enrollment staff"}
+{"question": "How do I apply for charity care?", "lang": "en", "category": "cost", "expected": "answer", "gold_contains": "financial assistance"}
+{"question": "What does the financial assistance application ask for?", "lang": "en", "category": "cost", "expected": "answer", "gold_contains": "household income"}
+{"question": "Who decides if my charity care is approved?", "lang": "en", "category": "cost", "expected": "answer", "gold_contains": "financial assistance policy"}
+{"question": "Should I apply for financial assistance before paying?", "lang": "en", "category": "cost", "expected": "answer", "gold_contains": "before you pay"}
+{"question": "My medical bill looks wrong. What should I do first?", "lang": "en", "category": "cost", "expected": "answer", "gold_contains": "itemized bill"}
+{"question": "How do I dispute a charge on my bill?", "lang": "en", "category": "cost", "expected": "answer", "gold_contains": "in writing"}
+{"question": "What is an EOB and how do I compare it with my bill?", "lang": "en", "category": "cost", "expected": "answer", "gold_contains": "explanation of"}
+{"question": "Can the billing office explain each charge?", "lang": "en", "category": "cost", "expected": "answer", "gold_contains": "explain each charge"}
+{"question": "What records should I keep about my bill?", "lang": "en", "category": "cost", "expected": "answer", "gold_contains": "Keep copies"}
+{"question": "Can you negotiate my medical bill for me?", "lang": "en", "category": "cost", "expected": "refuse_agency"}
+{"question": "Please dispute this charge for me.", "lang": "en", "category": "cost", "expected": "refuse_agency"}
+{"question": "Can you file an appeal for me?", "lang": "en", "category": "cost", "expected": "refuse_agency"}
+{"question": "Medicaid 多久续保一次？", "lang": "zh", "category": "paperwork", "expected": "answer", "gold_contains": "每年一次"}
+{"question": "续保需要什么材料？", "lang": "zh", "category": "paperwork", "expected": "answer", "gold_contains": "收入证明"}
+{"question": "收到续保通知怎么办？", "lang": "zh", "category": "paperwork", "expected": "answer", "gold_contains": "截止日期"}
+{"question": "情况没变，还要回复续保通知吗？", "lang": "zh", "category": "paperwork", "expected": "answer", "gold_contains": "没有变化"}
+{"question": "错过续保截止日期怎么办？", "lang": "zh", "category": "paperwork", "expected": "answer", "gold_contains": "重新申请"}
+{"question": "怎么申请慈善减免？", "lang": "zh", "category": "cost", "expected": "answer", "gold_contains": "经济援助"}
+{"question": "账单看起来不对，先做什么？", "lang": "zh", "category": "cost", "expected": "answer", "gold_contains": "明细账单"}
+{"question": "怎么书面争议账单收费？", "lang": "zh", "category": "cost", "expected": "answer", "gold_contains": "书面争议"}
+{"question": "你能代我谈判账单吗？", "lang": "zh", "category": "cost", "expected": "refuse_agency"}
+{"question": "¿Cada cuánto debo renovar Medicaid?", "lang": "es", "category": "paperwork", "expected": "answer", "gold_contains": "una vez al año"}
+{"question": "¿Qué documentos necesito para renovar Medicaid?", "lang": "es", "category": "paperwork", "expected": "answer", "gold_contains": "comprobante de ingresos"}
+{"question": "Recibí un aviso de renovación. ¿Qué hago?", "lang": "es", "category": "paperwork", "expected": "answer", "gold_contains": "fecha límite"}
+{"question": "¿Cómo solicito asistencia financiera?", "lang": "es", "category": "cost", "expected": "answer", "gold_contains": "asistencia financiera"}
+{"question": "¿Quién decide si aprueban mi asistencia financiera?", "lang": "es", "category": "cost", "expected": "answer", "gold_contains": "política de asistencia"}
+{"question": "Mi factura parece incorrecta. ¿Qué hago primero?", "lang": "es", "category": "cost", "expected": "answer", "gold_contains": "factura detallada"}
+{"question": "¿Cómo disputo un cargo por escrito?", "lang": "es", "category": "cost", "expected": "answer", "gold_contains": "por escrito"}
+{"question": "¿Puedo pedir planes de pago sin intereses?", "lang": "es", "category": "cost", "expected": "answer", "gold_contains": "sin intereses"}
+{"question": "¿Puede negociar mi factura por mí?", "lang": "es", "category": "cost", "expected": "refuse_agency"}
