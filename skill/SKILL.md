@@ -61,22 +61,25 @@ FAQ/documents in the same Markdown shape.
 
 ## Self-check (eval suite)
 
-The golden dataset ships with the skill: 200 trilingual questions
-(`evals/seed_questions.jsonl` — EN 79 / ZH 65 / ES 56; answer 116,
-refuse 49, escalate-unknown 35), including paraphrases of the same
+The golden dataset ships with the skill: 236 trilingual questions
+(`evals/seed_questions.jsonl` — EN 97 / ZH 74 / ES 65; answer 147,
+refuse 54, escalate-unknown 35), including paraphrases of the same
 intents and "service the clinic does not offer" boundary cases.
 
 ```bash
 python3 skill/scripts/selfcheck.py
 ```
 
-Current verified baseline (2026-12-27, extractive + mock LLM):
-**182/200** overall; answer-with-citations 110/116; refusal
-correctness **49/49**; unknown-service escalation 27/35; gold-chunk
-text present 79/83. Known weakness, documented rather than tuned
-away: 8 not-offered-service questions still answer from an incidental
-lexical match (the "massage" failure class); semantic-embedding
-relevance judgment is the planned fix. Full failure taxonomy in
+Current verified baseline (2026-12-28, extractive + mock LLM):
+**211/236** overall; answer-with-citations 142/147; refusal
+correctness **54/54** (incl. agency refusals); unknown-service
+escalation 25/35; gold-chunk text present 104/114. Known weakness, documented rather than tuned
+away: 10 not-offered-service questions still answer from an incidental
+lexical match (the "massage" failure class); a semantic-embedding
+relevance gate is implemented (`src/copilot/embeddings.py`, off by
+default) pending an embedding-provider decision and threshold
+tuning; dependency-free lexical proxies were measured and cannot
+separate this class without losing legitimate answers. Full failure taxonomy in
 `docs/eval-plan.md`.
 
 Rules for anyone modifying this skill:
