@@ -102,6 +102,17 @@ the 236-question golden dataset as a self-check
 (`python3 skill/scripts/selfcheck.py`). Zero third-party dependencies.
 Channels (web demo, planned voice) are thin clients over the same core.
 
+## Use as an MCP server (local)
+
+CarePocket also runs as a local [Model Context Protocol](https://modelcontextprotocol.io)
+server in [`mcp/`](mcp/README.md): `python3 mcp/server.py` serves four
+tools over stdio — `ask_navigation`, `get_document_checklist`,
+`audit_summary`, and `selfcheck` — with the safety boundary enforced
+server-side, so any MCP client gets cited answers or an escalation,
+never clinical advice. Zero third-party dependencies; local-only, not
+a hosted service. `selfcheck` runs the same 236-question golden
+dataset (211/236, 2026-12-28) and reports failures as-is.
+
 ## Author
 
 Chunyan (Emily) Li — backend/applied AI engineer; Washington Pharmacy Assistant License holder.
